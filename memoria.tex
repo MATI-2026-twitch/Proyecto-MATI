@@ -16,6 +16,7 @@
 \usepackage[a4paper,top=1.9cm,bottom=1.9cm,left=2.0cm,right=2.0cm]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
+\graphicspath{{./}{datos/salidas/}{datos/}}
 \usepackage{subcaption}
 \usepackage{booktabs}
 \usepackage{array}
@@ -51,11 +52,11 @@
 \fancyfoot[C]{\small\color{gray}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
-% Ajustes tipográficos para evitar cortes feos y desbordes de margen
-\setlength{\parskip}{0.32em}
+% Ajustes tipográficos
+\setlength{\parskip}{0.30em}
 \setlength{\parindent}{0pt}
-\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
-\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
 \setlength{\emergencystretch}{3em}
 \clubpenalty=10000
 \widowpenalty=10000
@@ -66,7 +67,7 @@
 % ==============================================================================
 \begin{document}
 
-% --- PÁGINA 1: PORTADA OFICIAL ---
+% --- PORTADA OFICIAL ---
 \begin{titlepage}
     \centering
     \vspace*{1cm}
@@ -74,7 +75,7 @@
     {\large \textsc{Universidad de Sevilla} \par}
     \vspace{0.2cm}
     {\normalsize Escuela Técnica Superior de Ingeniería Informática \par}
-    {\normalsize Grado en Ingeniería Informática -- Tecnología Informática \par}
+    {\normalsize Grado en Ingeniería Informática -- Tecnologías Informáticas \par}
 
     \vspace{1.2cm}
     {\color{burdeosUS}\rule{\linewidth}{2.2pt}}
@@ -114,7 +115,7 @@
     {\large Sevilla, 30 de noviembre de 2026 \par}
 \end{titlepage}
 
-% --- PÁGINA 2: ÍNDICE ---
+% --- ÍNDICE ---
 \pagenumbering{roman}
 \tableofcontents
 \newpage
@@ -124,61 +125,56 @@
 \section{Introducción, artículo de partida y objetivos}
 % ==============================================================================
 
-En la sociedad actual existen numerosas redes sociales en las que distintos usuarios retransmiten contenido que millones de personas consumen en tiempo real. Entre ellas destaca \textbf{Twitch}, una plataforma de retransmisión en directo que en los últimos años ha experimentado un enorme crecimiento en audiencia, pasando de ser un espacio enfocado en videojuegos a consolidarse como uno de los principales medios de entretenimiento digital. Al tratarse de un ecosistema donde interactúan creadores y espectadores a gran escala, resulta especialmente interesante analizar sus relaciones mediante la teoría de grafos para entender cómo se concentra la popularidad, cómo se articulan las comunidades y qué usuarios resultan estructuralmente decisivos.
+\textbf{Twitch} es una plataforma de retransmisión de vídeo en directo (\textit{streaming}) nacida en torno a los videojuegos y consolidada hoy como uno de los principales espacios de entretenimiento digital. En ella, los creadores (\textit{streamers}) emiten contenido en tiempo real —partidas competitivas, tertulias o eventos— mientras miles de espectadores interactúan simultáneamente a través de un chat en vivo y siguen distintos canales. Analizar esta red mediante teoría de grafos permite cuantificar cómo se concentra la popularidad, cómo se articulan sus comunidades y qué nodos resultan estructuralmente decisivos.
 
-El punto de partida de este trabajo es el artículo \textit{Twitch Gamers: a Dataset for Evaluating Proximity Preserving and Structural Role-based Node Embeddings} (Rozemberczki y Sarkar, 2021)~\cite{rozemberczki2021}, publicado en la colección SNAP de la Universidad de Stanford. Dicho conjunto de datos recoge las relaciones de seguimiento mutuo entre $168\,114$ cuentas de Twitch etiquetadas en $21$ idiomas (con $6\,797\,557$ enlaces), junto con atributos reales de cada canal, como sus visualizaciones acumuladas, antigüedad, contenido adulto, estatus de afiliado o si la cuenta está inactiva.
+Tomamos como punto de partida el artículo \textit{Twitch Gamers: a Dataset for Evaluating Proximity Preserving and Structural Role-based Node Embeddings} (Rozemberczki y Sarkar, 2021)~\cite{rozemberczki2021}, de la colección SNAP de Stanford, que recoge $168\,114$ cuentas en $21$ idiomas con $6\,797\,557$ aristas de seguimiento mutuo y atributos reales de cada canal (visualizaciones, antigüedad, contenido adulto, afiliación e inactividad).
 
-A partir de este estudio base, planteamos tres bloques de preguntas de investigación:
-\begin{enumerate}[leftmargin=*, itemsep=2pt]
-  \item \textbf{Topología interna y centralidad:} ¿Cómo se reparte la popularidad dentro de una comunidad lingüística? ¿Qué usuarios resultan más importantes según distintas medidas de centralidad? ¿Cómo resiste la red ante fallos aleatorios frente a ataques dirigidos?
-  \item \textbf{Dimensión lingüística:} ¿Cambia la estructura de la red según el idioma? ¿Actúa la lengua como una frontera natural entre comunidades?
-  \item \textbf{Evolución temporal y cambio de perspectiva de los datos:} ¿Cómo cambia la estructura observada de Twitch entre 2018 y 2026 cuando pasamos de estudiar seguimientos mutuos (SNAP 2018) a analizar audiencia compartida en directo (Kaggle Live 2019, GitHub Overlap 2021--2022 y nuestra captura propia de noviembre de 2026)? ¿Qué parte de ese cambio responde a la evolución real de la plataforma y qué parte a la distinta definición de arista tras el cierre de la función de amigos y de las listas públicas de seguidores?
+A partir de este dataset base articulamos el proyecto en tres preguntas de investigación:
+\begin{enumerate}[leftmargin=*, itemsep=1.5pt]
+  \item \textbf{Topología interna, centralidad y robustez:} ¿Cómo se distribuyen los grados en una comunidad? ¿Qué roles capturan las distintas medidas de centralidad y cómo responde la red ante fallos aleatorios frente a ataques dirigidos?
+  \item \textbf{Dimensión lingüística:} ¿Varía la estructura de la red según el idioma? ¿Actúa la lengua como frontera comunitaria real?
+  \item \textbf{Evolución 2018--2026 y cambio de paradigma:} ¿Qué cambia al pasar de seguimientos mutuos (SNAP 2018) a proyecciones de audiencia en directo (Kaggle 2019, GitHub Overlap 2021--2022 y nuestra captura propia de noviembre de 2026) tras el cierre de la función de amigos y de las listas públicas de seguidores? ¿Qué diferencias se deben a la evolución de la plataforma y cuáles al modelo de arista?
 \end{enumerate}
 
-Desde el punto de vista metodológico, aplicamos de forma estricta la verificación previa de precondiciones antes de lanzar cualquier algoritmo (comprobando simplicidad, conexidad y alineación de índices en matrices) para evitar resultados erróneos o sin sentido. Todo el análisis computacional se realiza en \textit{SageMath}, apoyándonos puntualmente en \textit{NetworkX} (la librería de Python para análisis de redes complejas integrada en el mismo entorno) para acelerar métricas como la centralidad de autovector o la detección de comunidades, y se completa con demostraciones constructivas y una aplicación interactiva divulgativa.
+En todo el análisis exigimos la verificación previa de precondiciones (simplicidad, conexidad, convergencia espectral y alineación de índices) antes de aplicar cualquier algoritmo. Los cálculos se ejecutan en \textit{SageMath} con apoyo puntual de \textit{NetworkX} para rutinas espectrales y de modularidad, complementados con demostraciones constructivas y una aplicación web interactiva.
 
 % ==============================================================================
 \section{Modelización matemática y comprobaciones previas}
 % ==============================================================================
 
-Modelamos la red de seguimiento mutuo de SNAP 2018~\cite{rozemberczki2021} como un grafo simple no dirigido $G = (V, A)$, donde cada vértice $v \in V$ representa una cuenta y cada arista $\{u,v\} \in A$ indica una relación de seguimiento recíproco (evitando llamarla «amistad» en sentido personal). Analizar de forma exacta los $168\,114$ vértices globales, dominados por el inglés (\texttt{EN}) con $124\,411$ usuarios, resulta computacionalmente prohibitivo para algoritmos exactos de complejidad $O(n \cdot m)$ o espectrales en un ordenador estándar. Por ello, extraemos dos subgrafos inducidos completos e independientes de distinta escala para contrastar su comportamiento, correspondientes a los idiomas \textbf{portugués (\texttt{PT})} y \textbf{español (\texttt{ES})}. Conviene recalcar que el campo \texttt{language} refleja el idioma de emisión y no un único país, ya que \texttt{PT} agrupa principalmente a usuarios de Brasil y Portugal, mientras que \texttt{ES} reúne a España y Latinoamérica.
+Modelamos SNAP 2018~\cite{rozemberczki2021} como un grafo simple no dirigido $G = (V, A)$, donde cada arista $\{u,v\} \in A$ representa seguimiento recíproco. Dado que ejecutar algoritmos exactos de complejidad $O(nm)$ o espectrales sobre los $168\,114$ vértices globales (dominados por el inglés \texttt{EN}, con $124\,411$ cuentas) es inviable en un equipo convencional, seleccionamos dos subgrafos inducidos completos de distinta escala: \textbf{portugués (\texttt{PT}, $2\,536$ nodos)} y \textbf{español (\texttt{ES}, $5\,699$ nodos)}. Esta elección permite comprobar la estabilidad de los invariantes al más que duplicar el tamaño, cubre las dos comunidades más próximas a nuestro entorno y fija la referencia exacta para nuestra captura de 2026. El atributo \texttt{language} indica idioma de emisión y no país (\texttt{PT} agrupa Brasil y Portugal; \texttt{ES}, España y Latinoamérica).
 
-Antes de calcular métricas de distancia o centralidad, ejecutamos un protocolo formal de comprobaciones previas sobre cada subgrafo:
-\begin{itemize}[leftmargin=*, itemsep=2pt]
-  \item \textbf{Grafo simple y Lema del apretón de manos:} Se verifica computacionalmente la ausencia de lazos y aristas múltiples (\texttt{has\_loops() == False}, \texttt{has\_multiple\_edges() == False}) y el cumplimiento exacto de $\sum_{v \in V} \delta(v) = 2|A|$, tanto en \texttt{PT} ($85\,904 = 2 \times 42\,952$) como en \texttt{ES} ($171\,786 = 2 \times 85\,893$).
-  \item \textbf{Dispersión y estructura de datos:} La densidad observada es muy baja, con un $1,336\%$ en \texttt{PT} y un $0,529\%$ en \texttt{ES}. Al tratarse de grafos dispersos ($|A| \ll n^2$), representarlos mediante \textbf{listas de adyacencia} ($O(n + |A|)$) evita malgastar memoria. Asimismo, para calcular la centralidad de Bonacich en \texttt{ES} ($5\,524$ nodos), usar matrices dispersas en formato CSC (\texttt{scipy.sparse}) evita reservar unos $244$\,MB de ceros y resuelve el sistema lineal en menos de un segundo.
-  \item \textbf{Conexidad y Teorema de Whitney:} Al comprobar \texttt{is\_connected()}, detectamos que \textbf{ninguno de los dos subgrafos es conexo}. El subgrafo \texttt{PT} tiene $93$ componentes conexas ($90$ vértices aislados y dos parejas aisladas) y \texttt{ES} tiene $169$ componentes ($161$ aislados). Esos usuarios aislados no carecen de enlaces en el Twitch global, sino que seguían a cuentas de otros idiomas y sus aristas desaparecieron al inducir el subgrafo. Al tener grado mínimo $\delta(G) = 0$, el \textbf{Teorema de Whitney} ($\kappa(G) \le \lambda(G) \le \delta(G)$) garantiza $\kappa(G) = \lambda(G) = 0$. Para evitar distancias infinitas, restringimos las métricas basadas en caminos a la \textbf{componente conexa gigante propia de cada subgrafo}. En \texttt{PT}, $G_{\text{gig, PT}}$ agrupa al $96,29\%$ de los usuarios ($2\,442$ nodos) y cuenta con $108$ vértices de corte y $136$ aristas puente; en \texttt{ES}, $G_{\text{gig, ES}}$ reúne al $96,93\%$ ($5\,524$ nodos), con $252$ vértices de corte y $295$ puentes. En ambas componentes gigantes se cumple $\kappa(G_{\text{gig}}) = \lambda(G_{\text{gig}}) = \delta(G_{\text{gig}}) = 1$.
+Sobre ambos subgrafos ejecutamos un protocolo previo de verificación:
+\begin{itemize}[leftmargin=*, itemsep=1.5pt]
+  \item \textbf{Simplicidad y apretón de manos:} Comprobamos ausencia de lazos y aristas múltiples y el cumplimiento exacto de $\sum_{v \in V} \delta(v) = 2|A|$ en \texttt{PT} ($85\,904 = 2 \times 42\,952$) y \texttt{ES} ($171\,786 = 2 \times 85\,893$).
+  \item \textbf{Dispersión y representación en memoria:} Con densidades del $1,336\%$ (\texttt{PT}) y $0,529\%$ (\texttt{ES}), ambos grafos son fuertemente dispersos ($|A| \ll n^2$), por lo que empleamos listas de adyacencia ($O(n+|A|)$) y matrices dispersas CSC (\texttt{scipy.sparse}) en el cálculo de Bonacich en \texttt{ES}, evitando reservar $\sim 244$\,MB de ceros y resolviendo el sistema en menos de un segundo.
+  \item \textbf{Conexidad y Teorema de Whitney:} Ninguno de los subgrafos inducidos es conexo: \texttt{PT} presenta $93$ componentes ($90$ aislados y $2$ parejas) y \texttt{ES} cuenta con $169$ ($161$ aislados y $14$ vértices en $7$ minicomponentes de $2$--$3$ cuentas; no existe ninguna segunda comunidad mediana desconectada). Estos nodos aislados pierden sus aristas interlingüísticas al filtrar por idioma, fijando $\delta(G) = 0$ y, por el Teorema de Whitney ($\kappa \le \lambda \le \delta$), $\kappa(G) = \lambda(G) = 0$. Para evitar distancias infinitas restringimos las métricas de caminos a cada componente gigante $G_{\text{gig}}$, que retiene el $96,29\%$ en \texttt{PT} ($2\,442$ nodos, $108$ vértices de corte, $136$ puentes) y el $96,93\%$ en \texttt{ES} ($5\,524$ nodos, $252$ vértices de corte, $295$ puentes), cumpliéndose $\kappa(G_{\text{gig}}) = \lambda(G_{\text{gig}}) = \delta(G_{\text{gig}}) = 1$.
 \end{itemize}
 
 \begin{table}[H]
 \centering
-\caption{Principales medidas topológicas de las comunidades de portugués (\texttt{PT}) y español (\texttt{ES}) en 2018.}
+\caption{Resumen topológico de las comunidades de portugués (\texttt{PT}) y español (\texttt{ES}) en SNAP 2018.}
 \label{tab:pt_es}
 \footnotesize
-\renewcommand{\arraystretch}{0.95}
+\renewcommand{\arraystretch}{0.94}
 \begin{tabular}{@{}lcc@{}}
 \toprule
 \textbf{Medida topológica} & \textbf{Portugués (\texttt{PT}, 2018)} & \textbf{Español (\texttt{ES}, 2018)} \\
 \midrule
-Vértices $|V|$ & $2\,536$ & $5\,699$ \\
-Aristas internas $|A|$ & $42\,952$ & $85\,893$ \\
+Vértices $|V|$ / Aristas internas $|A|$ & $2\,536$ / $42\,952$ & $5\,699$ / $85\,893$ \\
 Densidad & $1,336\%$ & $0,529\%$ \\
-Grado medio (y mediana) & $33,87$ (mediana $17,0$) & $30,14$ (mediana $14,0$) \\
-Grado máximo (mayor \textit{hub}) & $880$ & $1\,131$ \\
+Grado medio (mediana / máximo) & $33,87$ ($17,0$ / $880$) & $30,14$ ($14,0$ / $1\,131$) \\
 Coeficiente de variación del grado ($CV$) & $1,838$ & $1,934$ \\
-Usuarios aislados (componentes totales) & $90$ ($93$ comp.) & $161$ ($169$ comp.) \\
+Aislados (componentes totales) & $90$ ($93$ comp.) & $161$ ($169$ comp.) \\
 Componente gigante $G_{\text{gig}}$ & $2\,442$ ($96,29\%$) & $5\,524$ ($96,93\%$) \\
-Vértices de corte y puentes ($G_{\text{gig}}$) & $108$ vértices, $136$ puentes & $252$ vértices, $295$ puentes \\
-Radio y diámetro de $G_{\text{gig}}$ & Radio $4$, diámetro $7$ & Radio $4$, diámetro $8$ \\
-Tamaño del Centro $Z(G_{\text{gig}})$ & $144$ vértices & $4$ vértices \\
+Vértices de corte / Puentes ($G_{\text{gig}}$) & $108$ / $136$ & $252$ / $295$ \\
+Radio / Diámetro / Tamaño Centro $Z(G_{\text{gig}})$ & $4$ / $7$ / $144$ nodos & $4$ / $8$ / $4$ nodos \\
 Distancia media (BFS, $150$ orígenes) & $2,641$ saltos & $2,872$ saltos \\
 Clustering real (frente a \texttt{GNP}) & $0,3031$ ($22,3\times$ azar) & $0,2247$ ($40,9\times$ azar) \\
-Afectados por Paradoja de la Amistad & $93,9\%$ & $95,0\%$ \\
+Paradoja de la Amistad & $93,9\%$ & $95,0\%$ \\
 Comunidades (\textit{greedy}) y modularidad $Q$ & $15$ ($Q = 0,2529$) & $31$ ($Q = 0,3862$) \\
-Número de triángulos ($C_3$) & $262\,853$ & $400\,497$ \\
-Clique máximo en el núcleo (Top 150) & $K_{18}$ & $K_{18}$ \\
-Spearman grado vs.\ \texttt{views} & $\rho = +0,5994$ & $\rho = +0,5627$ \\
-Spearman grado vs.\ \texttt{dead\_account} & $\rho = -0,2061$ & $\rho = -0,1294$ \\
+Triángulos ($C_3$) / Clique núcleo (Top 150) & $262\,853$ / $K_{18}$ & $400\,497$ / $K_{18}$ \\
+Spearman grado vs.\ \texttt{views} / \texttt{dead\_account} & $+0,5994$ / $-0,2061$ & $+0,5627$ / $-0,1294$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -187,103 +183,94 @@ Spearman grado vs.\ \texttt{dead\_account} & $\rho = -0,2061$ & $\rho = -0,1294$
 \section{Distribución de grados, Efecto Mateo y modelos generadores}
 % ==============================================================================
 
-La Tabla~\ref{tab:pt_es} muestra una fuerte desigualdad en cómo se reparten las conexiones. En ambos idiomas el grado medio duplica a la mediana, situándose en $33,87$ frente a $17,0$ en \texttt{PT}, y en $30,14$ frente a $14,0$ en \texttt{ES}. El coeficiente de variación roza el valor $2$ ($CV = 1,838$ y $1,934$), reflejando la presencia de grandes concentradores (\textit{hubs}) que alcanzan hasta $880$ enlaces internos en \texttt{PT} y $1\,131$ en \texttt{ES}.
+La Tabla~\ref{tab:pt_es} evidencia una asimetría extrema en el reparto de enlaces: en ambos idiomas el grado medio duplica a la mediana ($33,87$ vs.\ $17,0$ en \texttt{PT}; $30,14$ vs.\ $14,0$ en \texttt{ES}), el coeficiente de variación roza $2$ ($CV = 1,838$ y $1,934$) y los mayores \textit{hubs} alcanzan $880$ y $1\,131$ conexiones internas.
 
-\subsection{Elección de modelos y ajuste por mínimos cuadrados}
-Al representar en un gráfico el grado de cada usuario frente al número de usuarios con ese grado (Figura~\ref{fig:ajustes_es}), se observa una caída muy brusca al principio seguida de una cola larga pegada al eje horizontal. Esto descarta de inmediato un modelo lineal, ya que las frecuencias no decrecen a ritmo constante, y conduce a probar familias de funciones decrecientes vistas en clase, empezando por un \textbf{modelo exponencial} ($a e^{bx}$), pasando a una \textbf{ley de potencias pura} ($a x^b$) y terminando con una \textbf{ley de potencias desplazada} ($a |x - c|^b$).
-
-Para ajustar los parámetros se utiliza \texttt{find\_fit} en \textit{SageMath}, que minimiza el error cuadrático total ($\text{SSE}$). Elevar cada diferencia al cuadrado evita que los errores positivos y negativos se cancelen entre sí y penaliza más las desviaciones grandes. En el modelo desplazado se introduce el valor absoluto $|x - c|^b$ y un punto inicial coherente (\texttt{initial\_guess}) para impedir que, durante las pruebas internas del optimizador, una base negativa elevada a un exponente fraccionario produzca un error de dominio. Los resultados obtenidos son:
-\begin{itemize}[leftmargin=*, itemsep=2pt]
-  \item \textbf{Subgrafo \texttt{PT}:} Potencial Puro $\text{SSE} = 14\,984,01$ ($b = -0,629$); Exponencial $\text{SSE} = 3\,469,86$; \textbf{Potencial Desplazado} $\text{SSE} = \mathbf{2\,677,55}$ ($a = 3,90\times 10^6$, $b = -2,825$, $c = -39,29$).
-  \item \textbf{Subgrafo \texttt{ES}:} Potencial Puro $\text{SSE} = 121\,535,01$; Exponencial $\text{SSE} = 8\,285,93$; \textbf{Potencial Desplazado} $\text{SSE} = \mathbf{4\,443,64}$ ($a = 3,31\times 10^8$, $b = -3,642$, $c = -44,17$).
+\subsection{Ajuste por mínimos cuadrados (\texttt{find\_fit})}
+Ante el decaimiento rápido y la cola pesada observados en la Figura~\ref{fig:ajustes_es}, descartamos un ajuste lineal y contrastamos tres modelos decrecientes mediante \texttt{find\_fit} en \textit{SageMath} (minimizando $\text{SSE}$): exponencial ($ae^{bx}$), potencial puro ($ax^b$) y potencial desplazado ($a|x-c|^b$, empleando valor absoluto e \texttt{initial\_guess} para proteger el dominio real durante la optimización):
+\begin{itemize}[leftmargin=*, itemsep=1.5pt]
+  \item \textbf{\texttt{PT}:} Potencial Puro $\text{SSE} = 14\,984,01$ ($b = -0,629$); Exponencial $\text{SSE} = 3\,469,86$; \textbf{Potencial Desplazado} $\text{SSE} = \mathbf{2\,677,55}$ ($a = 3,90\times 10^6$, $b = -2,825$, $c = -39,29$).
+  \item \textbf{\texttt{ES}:} Potencial Puro $\text{SSE} = 121\,535,01$; Exponencial $\text{SSE} = 8\,285,93$; \textbf{Potencial Desplazado} $\text{SSE} = \mathbf{4\,443,64}$ ($a = 3,31\times 10^8$, $b = -3,642$, $c = -44,17$).
 \end{itemize}
 
-Los dos primeros modelos se descartan por motivos complementarios. El \textbf{exponencial} acompaña bien la bajada inicial, pero cae demasiado rápido hacia cero y es incapaz de explicar la cola larga donde aparecen los \textit{hubs}. Por su parte, el \textbf{potencial puro} dispara su error porque exige una asíntota vertical pegada a $k = 1$, mientras que en los subgrafos inducidos los grados bajos ($k < 15$) aparecen achatados al perderse los enlaces con otros idiomas. El \textbf{potencial desplazado} corrige ambos problemas a la vez, ya que el parámetro $c$ absorbe el desfase de los grados pequeños y conserva la cola pesada, logrando el menor error cuadrático y confirmando el \textbf{Efecto Mateo}. Siguiendo a Clauset, Shalizi y Newman (2009)~\cite{clauset2009}, conviene precisar que el ajuste por mínimos cuadrados es una herramienta descriptiva útil, aunque probar una ley de potencias estricta requeriría contrastes de máxima verosimilitud sobre la cola.
+El modelo \textbf{exponencial} decae demasiado rápido y subestima la cola de \textit{hubs}, mientras que el \textbf{potencial puro} dispara el error al imponer una asíntota en $k=1$ que choca con el achatamiento de grados bajos ($k < 15$) propio del recorte por idioma —visible en la escala log-log de la Figura~\ref{fig:ajustes_es}a, que amplía la zona cercana al origen—. El \textbf{potencial desplazado} absorbe ese desfase mediante $c$ y captura la cola pesada, confirmando el \textbf{Efecto Mateo}. Con la prudencia señalada por Clauset, Shalizi y Newman (2009)~\cite{clauset2009}, este ajuste por mínimos cuadrados se interpreta de forma descriptiva y no como un contraste formal de máxima verosimilitud sobre la cola.
 
 \begin{figure}[H]
   \centering
-  \begin{subfigure}[b]{0.48\textwidth}
+  \begin{subfigure}[b]{0.49\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{datos/salidas/grafica_ES_1_loglog.png}
+    \includegraphics[width=\textwidth]{grafica_ES_1_loglog.png}
     \caption{Distribución de grados en escala log-log.}
   \end{subfigure}
   \hfill
-  \begin{subfigure}[b]{0.48\textwidth}
+  \begin{subfigure}[b]{0.49\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{datos/salidas/grafica_ES_2_ajustes.png}
+    \includegraphics[width=\textwidth]{grafica_ES_2_ajustes.png}
     \caption{Ajustes por mínimos cuadrados (\texttt{find\_fit}).}
   \end{subfigure}
-  \caption{Análisis de la distribución de grados en el subgrafo de español (\texttt{ES}, 2018).}
+  \caption{Distribución de grados y ajustes en el subgrafo de español (\texttt{ES}, 2018).}
   \label{fig:ajustes_es}
 \end{figure}
 
-\subsection{Paradoja de la Amistad y comparativa con modelos aleatorios}
-\textbf{La Paradoja de la Amistad se cumple de forma abrumadora} en las dos comunidades analizadas. En \texttt{PT}, el \textbf{$93,9\%$} de los usuarios tiene menos conexiones mutuas que el promedio de sus propios contactos, y en \texttt{ES} la proporción sube al \textbf{$95,0\%$}. Es decir, más de $9$ de cada $10$ usuarios están menos conectados que la media de la gente con la que se enlazan. Matemáticamente es consecuencia directa de la desigualdad de Cauchy--Schwarz ($\langle \delta_{\text{vecinos}} \rangle = \bar{\delta} + \sigma_\delta^2 / \bar{\delta}$), puesto que al existir una varianza de grados ($\sigma_\delta^2$) tan elevada, los grandes \textit{hubs} figuran en los vecindarios de cientos de cuentas distintas y empujan hacia arriba la media vecinal de casi toda la red.
+\subsection{Paradoja de la Amistad y modelos aleatorios}
+La \textbf{Paradoja de la Amistad} afecta al \textbf{$93,9\%$} de los usuarios en \texttt{PT} y al \textbf{$95,0\%$} en \texttt{ES}, consecuencia directa de la desigualdad de Cauchy--Schwarz ($\langle \delta_{\text{vecinos}} \rangle = \bar{\delta} + \sigma_\delta^2 / \bar{\delta}$): la elevada varianza de grados hace que los grandes \textit{hubs} aparezcan en cientos de vecindarios, desplazando al alza la media vecinal de casi toda la red.
 
-Para comprobar si esta topología podría surgir al azar, se generan cuatro modelos sintéticos con el mismo número de vértices y el mismo grado medio ($m_{\text{add}} = 17$ en \texttt{PT} y $m_{\text{add}} = 15$ en \texttt{ES}): Erdős--Rényi (\texttt{GNM} y \texttt{GNP}), Barabási--Albert (\texttt{BA})~\cite{barabasi1999} y Holme--Kim (\texttt{HK}, con probabilidad $0,5$ de cierre de triángulos)~\cite{holme2002}. En \texttt{ES}, \texttt{GNM} y \texttt{GNP} forman una campana estrecha alrededor de la media, sin \textit{hubs} y con un \textit{clustering} mínimo ($0,0054$ y $0,0055$). El modelo \texttt{BA} introduce conexión preferencial y genera cola larga, pero agrupa muy pocos triángulos ($0,0224$). Finalmente, \textbf{Holme--Kim} ($0,0871$ en \texttt{ES} y $0,1101$ en \texttt{PT}) es el modelo más fiel a la red real ($0,2247$ y $0,3031$) al combinar \textit{hubs} y cierre de triángulos, aunque exhibe un pico artificial en su grado mínimo obligatorio $k = m_{\text{add}}$ (Figura~\ref{fig:modelos_es}).
+Al generar cuatro modelos sintéticos con idéntico $|V|$ y grado medio ($m_{\text{add}} = 17$ en \texttt{PT}, $15$ en \texttt{ES}) —Erdős--Rényi (\texttt{GNM}, \texttt{GNP}), Barabási--Albert (\texttt{BA})~\cite{barabasi1999} y Holme--Kim (\texttt{HK}, $p_{\text{tri}} = 0,5$)~\cite{holme2002}— comprobamos que \texttt{GNM}/\texttt{GNP} fallan tanto en cola pesada como en agrupamiento ($0,0054$--$0,0055$ en \texttt{ES}), y que \texttt{BA} reproduce los \textit{hubs} pero mantiene un \textit{clustering} muy bajo ($0,0224$). \textbf{Holme--Kim} ($0,0871$ en \texttt{ES}, $0,1101$ en \texttt{PT}) ofrece la mejor aproximación a la red real ($0,2247$ y $0,3031$), aunque introduce un pico artificial en su grado mínimo obligatorio $k = m_{\text{add}}$ (Figura~\ref{fig:modelos_es}).
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.60\textwidth]{datos/salidas/grafica_ES_3_modelos.png}
-  \caption{Perfil de grados de Twitch en español (\texttt{ES}, 2018) frente a \texttt{GNM}, \texttt{GNP}, Barabási--Albert y Holme--Kim ($m = 15$).}
+  \includegraphics[width=0.68\textwidth]{grafica_ES_3_modelos.png}
+  \caption{Perfil de grados real de Twitch \texttt{ES} (2018) frente a \texttt{GNM}, \texttt{GNP}, Barabási--Albert y Holme--Kim ($m = 15$).}
   \label{fig:modelos_es}
 \end{figure}
-
+\newpage
 % ==============================================================================
 \section{Mundo Pequeño, Centro, las 5 Centralidades y Robustez}
 % ==============================================================================
 
-\subsection{Invariancia del Mundo Pequeño y diferencia entre Centro y Cercanía}
-Comparar \texttt{PT} con \texttt{ES} verifica empíricamente el fenómeno de \textbf{Mundo Pequeño} (Watts y Strogatz, 1998)~\cite{watts1998}. Aunque la comunidad hispanohablante multiplica por $2,25$ el número de usuarios de la lusófona y reduce su densidad a menos de la mitad, la distancia media estimada mediante búsqueda en anchura (BFS desde $150$ orígenes reproducibles, preferida al algoritmo de Dijkstra~\cite{dijkstra1959} por tratarse de grafos no ponderados donde BFS opera en $O(|V|+|A|)$) apenas sube de $2,641$ a $2,872$ saltos y el diámetro pasa de $7$ a $8$. Al combinar distancias tan cortas como un grafo aleatorio (\texttt{GNP}, $2,61$) con un \textit{clustering} $22,3\times$ (\texttt{PT}) y $40,9\times$ (\texttt{ES}) superior al azar, se confirma la existencia de atajos estructurales y fuerte agrupamiento local.
+\subsection{Mundo Pequeño y contraste entre Centro y Cercanía}
+Pasar de \texttt{PT} a \texttt{ES} multiplica el tamaño por $2,25$ y reduce la densidad a menos de la mitad, pero la distancia media (estimada por BFS desde $150$ orígenes en $O(|V|+|A|)$, preferido a Dijkstra~\cite{dijkstra1959} al tratarse de grafos no ponderados) solo aumenta de $2,641$ a $2,872$ saltos y el diámetro de $7$ a $8$. Combinar distancias propias de \texttt{GNP} ($2,61$) con un \textit{clustering} $22,3\times$ (\texttt{PT}) y $40,9\times$ (\texttt{ES}) superior al azar verifica la topología de \textbf{Mundo Pequeño} (Watts y Strogatz, 1998)~\cite{watts1998}.
 
-En ambas componentes gigantes se cumple la desigualdad métrica $\text{rad}(G) \le \text{diam}(G) \le 2\,\text{rad}(G)$, obteniendo $4 \le 7 \le 8$ en \texttt{PT} y la igualdad extrema $4 \le 8 = 2 \cdot 4$ en \texttt{ES}. Además, el subgrafo \texttt{ES} ilustra con gran claridad la diferencia entre \textbf{Centro} y \textbf{Cercanía}. Su centro $Z(G_{\text{gig, ES}})$ se reduce a solo \textbf{$4$ vértices} (\texttt{25951}, \texttt{143506}, \texttt{49942} y \texttt{70486}), de modo que \textbf{$4$ de los $5$ usuarios con mayor Cercanía (\texttt{31958}, \texttt{151558}, \texttt{151200} y \texttt{112472}) quedan fuera del Centro} por tener excentricidad $5$. Mientras el Centro optimiza el \textit{peor caso} (basta un único vértice periférico alejado para penalizar la excentricidad), la Cercanía optimiza la distancia \textit{promedio} al resto de la red.
+En ambas componentes gigantes se verifica $\text{rad}(G) \le \text{diam}(G) \le 2\,\text{rad}(G)$, alcanzando en \texttt{ES} la igualdad extrema $4 \le 8 = 2 \cdot 4$. Además, en \texttt{ES} el Centro $Z(G_{\text{gig, ES}})$ se reduce a solo \textbf{$4$ vértices} (\texttt{25951}, \texttt{143506}, \texttt{49942} y \texttt{70486}), por lo que \textbf{$4$ de los $5$ líderes en Cercanía (\texttt{31958}, \texttt{151558}, \texttt{151200} y \texttt{112472}) quedan fuera del Centro} al tener excentricidad $5$. Esto ilustra la diferencia práctica entre optimizar el \textit{peor caso} (Centro) frente a la distancia \textit{promedio} (Cercanía).
 
 \subsection{Las cinco centralidades y validación con atributos reales}
-El cruce de las cinco centralidades (\textbf{Grado, Cercanía, Intermediación, Autovector y Bonacich}) con los atributos reales de SNAP 2018 confirma que la topología predice el rendimiento real de los canales:
-\begin{itemize}[leftmargin=*, itemsep=2pt]
-  \item \textbf{Correlación de Spearman:} El grado topológico correlaciona positivamente con las visualizaciones acumuladas (\texttt{views}, $\rho = +0,5994$ en \texttt{PT} y $\rho = +0,5627$ en \texttt{ES}, $p < 10^{-200}$) y negativamente con el abandono (\texttt{dead\_account}, $\rho = -0,2061$ en \texttt{PT} y $-0,1294$ en \texttt{ES}).
-  \item \textbf{Líderes frente a conectores puros en \texttt{PT}:} El nodo \texttt{122266} (grado $880$, $32,67$\,M de visitas) lidera en Grado, Cercanía ($0,5806$), Autovector ($0,1678$) y Bonacich ($0,2047$), mientras \texttt{161540} (grado $849$, $36,93$\,M de visitas) encabeza la Intermediación ($0,0889$). Sin embargo, la Intermediación rescata un \textbf{puente estructural oculto}, el usuario \texttt{102521}, que entra en el Top~10 de puentes ($0,0181$) con solo $172$ contactos y sin estatus de afiliado.
-  \item \textbf{El acierto de Bonacich en \texttt{ES}:} Los dos mayores \textit{hubs} por grado e intermediación (\texttt{25951} con $1\,131$ contactos y \texttt{31958} con $1\,098$) desaparecen del Top~5 de \textbf{Autovector}, liderado por \texttt{151558} ($0,1614$). Al calcular la \textbf{centralidad de Bonacich} resolviendo $(I - \alpha A)\mathbf{c} = A\mathbf{1}$ con $\alpha = 0,5/\lambda_{\max} = 0,00436$ ($\lambda_{\max} = 114,77$), el primer puesto recae exactamente en \texttt{151558} ($0,1764$), que resulta ser el canal con mayor audiencia real del Top~5 de \texttt{ES} ($30,55$\,M de visitas frente a los $24,71$\,M de \texttt{25951} y $18,20$\,M de \texttt{31958}).
+Contrastando \textbf{Grado, Cercanía, Intermediación, Autovector y Bonacich} con los metadatos de SNAP 2018 obtenemos tres hallazgos principales:
+\begin{itemize}[leftmargin=*, itemsep=1.5pt]
+  \item \textbf{Validación empírica (Spearman):} El grado correlaciona positivamente con \texttt{views} ($\rho = +0,5994$ en \texttt{PT} y $+0,5627$ en \texttt{ES}, $p < 10^{-200}$) y negativamente con \texttt{dead\_account} ($\rho = -0,2061$ y $-0,1294$).
+  \item \textbf{Puentes ocultos en \texttt{PT}:} Mientras \texttt{122266} (grado $880$, $32,67$\,M de visitas) lidera Grado, Cercanía ($0,5806$), Autovector ($0,1678$) y Bonacich ($0,2047$), \texttt{161540} (grado $849$, $36,93$\,M) encabeza la Intermediación ($0,0889$). Además, la Intermediación rescata al conector puro \texttt{102521} (Top~10 en puentes con $0,0181$, pese a tener solo $172$ enlaces y carecer de afiliación).
+  \item \textbf{Resolución mediante Bonacich en \texttt{ES}:} Los líderes en Grado e Intermediación (\texttt{25951}, $1\,131$; \texttt{31958}, $1\,098$) caen fuera del Top~5 de Autovector, dominado por \texttt{151558} ($0,1614$). Resolviendo $(I - \alpha A)\mathbf{c} = A\mathbf{1}$ con $\alpha = 0,5/\lambda_{\max} = 0,00436$ ($\lambda_{\max} = 114,77$), Bonacich sitúa en primer lugar a \texttt{151558} ($0,1764$), que coincide exactamente con el líder real en visitas del Top~5 ($30,55$\,M frente a $24,71$\,M y $18,20$\,M).
 \end{itemize}
 
-\subsection{Experimento de robustez: fallo aleatorio frente a ataque dirigido}
-Para evaluar la resiliencia estructural de ambas redes, simulamos la eliminación de $20$ nodos en $G_{\text{gig}}$ bajo tres escenarios:
-\begin{itemize}[leftmargin=*, itemsep=2pt]
-  \item \textbf{Fallo aleatorio ($20$ nodos):} En \texttt{ES}, la red ni siquiera se desconecta (permanece en $1$ única componente de $5\,504$ nodos), y en \texttt{PT} apenas se fragmenta en $3$ componentes ($2\,420$ nodos en la gigante).
-  \item \textbf{Ataque al núcleo (Top~20 Autovector):} Desconecta $27$ componentes en \texttt{ES} ($5\,478$ en la gigante) y $34$ en \texttt{PT} ($2\,387$).
-  \item \textbf{Ataque a puentes (Top~20 Intermediación):} Multiplica el daño hasta \textbf{$54$ componentes en \texttt{ES}} ($5\,451$ en la gigante) y \textbf{$36$ en \texttt{PT}} ($2\,386$).
+\subsection{Robustez: fallo aleatorio frente a ataque dirigido}
+Eliminando $20$ nodos de $G_{\text{gig}}$ bajo tres criterios se confirma la fragilidad dirigida propia de las redes heterogéneas:
+\begin{itemize}[leftmargin=*, itemsep=1.5pt]
+  \item \textbf{Fallo aleatorio:} \texttt{ES} permanece en $1$ componente ($5\,504$ nodos) y \texttt{PT} apenas pasa a $3$ ($2\,420$ en $G_{\text{gig}}$).
+  \item \textbf{Ataque al núcleo (Top~20 Autovector):} $27$ componentes en \texttt{ES} ($5\,478$) y $34$ en \texttt{PT} ($2\,387$).
+  \item \textbf{Ataque a puentes (Top~20 Intermediación):} fragmentación máxima con \textbf{$54$ componentes en \texttt{ES}} ($5\,451$) y \textbf{$36$ en \texttt{PT}} ($2\,386$).
 \end{itemize}
-Esto confirma el comportamiento propio de las redes heterogéneas, caracterizado por una alta tolerancia a fallos aleatorios, un núcleo denso muy redundante y una vulnerabilidad concentrada en los puentes que sujetan las ramas periféricas.
 
 % ==============================================================================
 \section{Comunidades, cliques y complejidad computacional}
 % ==============================================================================
 
-La presencia de $262\,853$ triángulos ($C_3$) en \texttt{PT} y $400\,497$ en \texttt{ES} demuestra inmediatamente que ninguna de las dos redes es bipartita ($\chi(G) > 2$). Encontrar el clique máximo global es un problema \textbf{NP-Completo} (reducible en tiempo polinomial desde \texttt{3-SAT}); por ello acotamos la búsqueda exacta al núcleo de los $150$ vértices de mayor grado, hallando en ambos idiomas un subgrafo completo de tamaño \textbf{$K_{18}$}. Este hallazgo aporta dos consecuencias teóricas directas:
-\begin{enumerate}[leftmargin=*, itemsep=2pt]
-  \item El \textbf{número cromático} cumple la cota inferior $\chi(G) \ge \omega(G) \ge 18$.
-  \item Al contener $K_5$ como subgrafo, el \textbf{Teorema de Kuratowski} garantiza que ninguno de los grafos es plano.
-\end{enumerate}
+La presencia de $262\,853$ triángulos ($C_3$) en \texttt{PT} y $400\,497$ en \texttt{ES} descarta la bipartición ($\chi(G) > 2$). Como la búsqueda exacta del clique máximo es \textbf{NP-Completo}, acotamos la exploración al subgrafo inducido por los $150$ vértices de mayor grado, hallando un subgrafo completo \textbf{$K_{18}$} en ambos idiomas. De ello se deducen directamente la cota cromática $\chi(G) \ge \omega(G) \ge 18$ y, por el \textbf{Teorema de Kuratowski} (al contener $K_5$), la no planaridad de ambas redes.
 
-Respecto a la estructura de comunidades, la maximización voraz (\textit{greedy}) de la modularidad sobre cada componente gigante particiona \texttt{PT} en \textbf{$15$ comunidades} ($Q = 0,2529$) y \texttt{ES} en \textbf{$31$ comunidades} ($Q = 0,3862$), evidenciando subculturas temáticas más diferenciadas dentro de la comunidad hispanohablante.
-
+En detección de comunidades, la maximización voraz (\textit{greedy}) de la modularidad sobre $G_{\text{gig}}$ identifica \textbf{$15$ comunidades} en \texttt{PT} ($Q = 0,2529$) y \textbf{$31$ comunidades} en \texttt{ES} ($Q = 0,3862$), reflejando una mayor segmentación temática y regional en la comunidad hispanohablante.
+\newpage
 % ==============================================================================
 \section{Preguntas de investigación: idiomas y evolución 2018--2026}
 % ==============================================================================
 
-\subsection{¿Cambia la estructura según el idioma? (Los 21 idiomas de SNAP)}
-Al analizar los $6\,797\,557$ enlaces de la red global de 2018, comprobamos que exactamente el \textbf{$90,00\%$} conecta dos cuentas del mismo idioma, frente al \textbf{$73,31\%$} esperado bajo mezcla aleatoria. El coeficiente de \textbf{assortatividad de Newman}~\cite{newman2003} vale \textbf{$r = 0,6254$}, lo que confirma una fuerte homofilia lingüística: el idioma actúa como frontera comunitaria natural por encima de las fronteras geográficas (conectando España y Latinoamérica en \texttt{ES}, o Brasil y Portugal en \texttt{PT}).
+\subsection{Homofilia lingüística en los 21 idiomas de SNAP}
+Sobre los $6\,797\,557$ enlaces globales de 2018, el \textbf{$90,00\%$} une cuentas del mismo idioma frente al \textbf{$73,31\%$} esperado bajo mezcla aleatoria, arrojando una \textbf{assortatividad de Newman}~\cite{newman2003} de \textbf{$r = 0,6254$}. El idioma actúa así como frontera comunitaria por encima de las divisiones estatales. Asimismo, los $21$ idiomas confirman una relación inversa entre escala y densidad: \texttt{EN} ($124\,411$ usuarios) registra el mayor grado medio ($88,17$) pero la menor densidad ($0,071\%$), frente a comunidades medianas muy cohesionadas como \texttt{ZH} ($2\,828$ usuarios, $1,698\%$), \texttt{PT} ($1,336\%$) o \texttt{ES} ($0,529\%$). La categoría residual \texttt{OTHER} ($1\,429$ nodos, $1\,250$ aislados, $0,020\%$) confirma que no constituye una comunidad sino un agregado heterogéneo sin cohesión.
 
-La comparativa global de los $21$ idiomas ratifica además el efecto escala inverso entre tamaño y densidad: el \textbf{inglés (\texttt{EN})}, con $124\,411$ usuarios, presenta la menor densidad ($0,071\%$) pese a registrar el mayor grado medio ($88,17$), frente a comunidades medianas mucho más cohesionadas como el \textbf{chino (\texttt{ZH})}, con $2\,828$ usuarios y densidad del $1,698\%$, el \textbf{portugués (\texttt{PT})} ($2\,536$ usuarios, $1,336\%$) o el \textbf{español (\texttt{ES})} ($5\,699$ usuarios, $0,529\%$). En el extremo opuesto, la categoría residual \textbf{otros idiomas (\texttt{OTHER})} ($1\,429$ usuarios, $1\,250$ aislados y densidad del $0,020\%$) confirma que no forma una comunidad real, sino un cajón de sastre de lenguas minoritarias sin relación entre sí.
-
-\subsection{Cambio de perspectiva en los datos y evolución temporal (2018--2026)}
-Al comparar la red de 2018 con cortes posteriores resulta fundamental distinguir \textbf{dos paradigmas de construcción de grafo} y el cambio técnico que experimentó la plataforma:
-\begin{itemize}[leftmargin=*, itemsep=2pt]
-  \item \textbf{Grafo de seguimiento mutuo (SNAP 2018):} dos usuarios se enlazan si se siguen recíprocamente en sus perfiles.
-  \item \textbf{Proyección bipartita de audiencia en directo (Kaggle 2019, GitHub Overlap 2021--2022 y captura propia de 2026):} se parte de un grafo bipartito $G_{\text{bip}} = (U \cup S, E)$ entre espectadores ($U$) y \textit{streamers} ($S$) que interactúan en vivo, y se proyecta sobre $S$ uniendo dos canales cuando comparten audiencia activa. En los estudios de \textbf{Kaggle 2019} (\texttt{full\_a.csv}, Rappaz et al., 2021~\cite{rappaz2021}) y \textbf{GitHub Overlap (diciembre 2021 y enero 2022)}, sus autores eligieron ya este modelo porque refleja mejor qué comunidades comparten público real en directo que las listas estáticas de seguidores. Posteriormente, en \textbf{mayo de 2022} Twitch eliminó su función social de «Amigos» (\textit{Friends}) y en \textbf{agosto de 2023} restringió el \textit{endpoint} público de seguidores de su API oficial (\textit{Helix}), haciendo imposible reconstruir desde fuera un grafo como el de 2018. Por ello, nuestra captura propia de \textbf{noviembre de 2026} (obtenida combinando la API \textit{Helix} y lectura de chats IRC para canales en \texttt{ES} y \texttt{PT}) sigue exactamente el mismo paradigma de proyección bipartita que los grafos de 2019 y 2021--2022.
+\subsection{Cambio de paradigma y evolución temporal (2018--2026)}
+Analizar la evolución posterior exige distinguir dos definiciones distintas de arista:
+\begin{itemize}[leftmargin=*, itemsep=1.5pt]
+  \item \textbf{Seguimiento mutuo (SNAP 2018):} enlace recíproco entre perfiles.
+  \item \textbf{Proyección bipartita de audiencia en vivo (Kaggle 2019~\cite{rappaz2021}, GitHub Overlap 2021--2022 y captura propia de 2026):} proyección sobre los canales $S$ del grafo bipartito $G_{\text{bip}} = (U \cup S, E)$ de espectadores activos en directo. Tras eliminar Twitch la función de «Amigos» (mayo de 2022) y cerrar el \textit{endpoint} público de seguidores en la API \textit{Helix} (agosto de 2023), este paradigma pasa a ser el único reproducible externamente.
 \end{itemize}
 
-Cabe preguntarse si tiene sentido comparar redes construidas de forma tan distinta. Precisamente ese contraste permite separar qué diferencias provienen de \textbf{cómo se modelan las aristas} (que explica el salto inmediato del agrupamiento local entre 2018 y 2019) y cuáles reflejan la \textbf{evolución temporal real} de la plataforma al comparar cortes del mismo paradigma entre sí (2019 frente a 2021--2022 y 2026). Al mismo tiempo, permite identificar qué invariantes estructurales (mundo pequeño, concentración en \textit{hubs} y Paradoja de la Amistad) se mantienen estables en ambos enfoques.
+Contrastar ambos modelos permite separar los artefactos derivados de la definición de arista de la evolución real dentro de un mismo paradigma (2019 vs.\ 2021--2022 y 2026), verificando además qué invariantes (mundo pequeño y Paradoja de la Amistad) persisten en ambos enfoques.
 
 \begin{table}[H]
 \centering
@@ -307,17 +294,15 @@ Nov.\ 2026 Propia (\texttt{ES}+\texttt{PT}) & $163$ & $1\,015$ & $7,69$ & $12,5$
 }
 \end{table}
 
-La Tabla~\ref{tab:evolucion} permite extraer tres conclusiones estructurales de los conjuntos históricos:
-\begin{enumerate}[leftmargin=*, itemsep=2pt]
-  \item \textbf{Salto constructivo en Clustering por proyección bipartita ($0,22\text{--}0,30 \to 0,70\text{--}0,73$):} Que el grafo de \textbf{2019}, separado por solo un año del de 2018, alcance ya un \textit{clustering} de $0,7318$ demuestra que este salto no se debe a un cambio repentino de los usuarios, sino a la geometría de la proyección. Cada grupo de espectadores que participa en $k$ canales induce automáticamente un clique $K_k$ con $\binom{k}{2}$ aristas lleno de triángulos.
-  \item \textbf{Efecto de la saturación y necesidad de poda:} En Kaggle 2019 sin límite de enlaces por nodo ($\ge 5$ espectadores comunes), la red se satura ($13,17\%$ de densidad, $4$ comunidades y un clique gigante $K_{75}$). Aplicar la poda \texttt{Top-15} (conservando las $15$ conexiones de mayor peso por canal, igual que en 2021--2022 y 2026) recupera una red dispersa comparable ($11$ comunidades, diámetro $6$) preservando intacto el \textit{clustering} ($0,7318$).
-  \item \textbf{Evolución temporal entre 2019 y 2022:} Mientras en 2019 la red de audiencia estaba dominada por grandes creadores anglosajones de \textit{Fortnite} y \textit{shooters} (\texttt{shroud}, \texttt{ninja}, \texttt{tfue}), en enero de 2022 se produce un contraste muy ilustrativo entre centralidades. El canadiense \texttt{xqcow} lidera globalmente en Grado ($246$) e Intermediación ($0,3645$), acompañado como puentes internacionales por canales de \textit{esports} (\texttt{s1mple}, \texttt{lec} y \texttt{lck\_korea}), pero \textbf{el Top~5 mundial de Autovector pasa a ser íntegramente hispanohablante}, encabezado por \texttt{ibai} ($0,2721$), \texttt{elxokas} ($0,2663$), \texttt{thegrefg} ($0,2641$), \texttt{rubius} ($0,2468$) y \texttt{auronplay} ($0,2432$), con picos de $739\,781$ espectadores compartidos entre \texttt{ibai} y \texttt{thegrefg}. Aunque \texttt{xqcow} enlaza con más canales dispersos, la cohesión interna del bloque hispanohablante concentra el autovector dominante de la plataforma.
+De la Tabla~\ref{tab:evolucion} destacan tres resultados:
+\begin{enumerate}[leftmargin=*, itemsep=1.5pt]
+  \item \textbf{Salto constructivo en \textit{clustering} ($0,22\text{--}0,30 \to 0,70\text{--}0,73$):} Que Kaggle 2019 alcance ya $0,7318$ apenas un año después de 2018 demuestra que el incremento no es sociológico sino geométrico: un grupo de espectadores común a $k$ canales proyecta automáticamente un clique $K_k$ de $\binom{k}{2}$ aristas.
+  \item \textbf{Saturación y poda \texttt{Top-15}:} Sin poda, Kaggle 2019 ($\ge 5$ espectadores) colapsa en una red casi densa ($13,17\%$, $4$ comunidades y un bloque $K_{75}$). Conservar los $15$ enlaces de mayor peso por canal (criterio homogéneo en 2019--2026) recupera una estructura dispersa comparable ($11$ comunidades, diámetro $6$) preservando el \textit{clustering} ($0,7318$).
+  \item \textbf{Vuelco de centralidad (2019 $\to$ 2022):} Frente al dominio anglosajón de 2019 (\texttt{shroud}, \texttt{ninja}, \texttt{tfue}), en enero de 2022 el canadiense \texttt{xqcow} lidera en Grado ($246$) e Intermediación ($0,3645$) —junto a puentes de \textit{esports} como \texttt{s1mple}, \texttt{lec} y \texttt{lck\_korea}—, pero \textbf{el Top~5 mundial de Autovector es íntegramente hispanohablante}: \texttt{ibai} ($0,2721$), \texttt{elxokas} ($0,2663$), \texttt{thegrefg} ($0,2641$), \texttt{rubius} ($0,2468$) y \texttt{auronplay} ($0,2432$), con picos de $739\,781$ espectadores compartidos entre \texttt{ibai} y \texttt{thegrefg} gracias a la altísima cohesión interna de su bloque.
 \end{enumerate}
 
-\subsection{Validación experimental propia en tiempo real (noviembre de 2026)}
-Para comprobar si los patrones estructurales identificados en los conjuntos históricos siguen vigentes ocho años después de SNAP 2018, diseñamos e implementamos una captura propia en tiempo real durante tres noches consecutivas de noviembre de 2026 (viernes, sábado y domingo en franja de máxima audiencia, dos horas por sesión). Mediante la API oficial \textit{Helix} de Twitch identificamos cada noche los $50$ directos con mayor audiencia en \texttt{ES} y los $50$ mayores en \texttt{PT}, y nos conectamos de forma simultánea a sus chats mediante el protocolo IRC (gestionando el límite de ritmo de \texttt{JOIN} por tandas sin bloquear la lectura ni perder mensajes).
-
-A partir de los usuarios únicos registrados en cada chat construimos la proyección bipartita exigiendo al menos $2$ espectadores compartidos por enlace para filtrar coincidencias puntuales (obteniendo $1\,055$ aristas brutas) y aplicamos la misma poda \texttt{Top-15} utilizada en 2021 y 2022. El grafo resultante cuenta con \textbf{$163$ canales y $1\,015$ aristas}, sin nodos aislados y con una componente conexa gigante de $157$ vértices ($96,3\%$).
+\subsection{Validación propia en tiempo real (noviembre de 2026)}
+Para contrastar la vigencia de estos patrones ocho años después de SNAP 2018, capturamos datos propios en directo durante tres noches consecutivas de noviembre de 2026 ($2$\,h/sesión en hora punta). Mediante la API \textit{Helix} obtuvimos cada noche los $50$ directos con mayor audiencia en \texttt{ES} y los $50$ en \texttt{PT}, escuchando sus chats simultáneamente por IRC (con unión por tandas no bloqueante). Exigiendo al menos $2$ espectadores comunes por enlace ($1\,055$ aristas brutas) y aplicando la poda \texttt{Top-15}, obtuvimos un grafo de \textbf{$163$ canales y $1\,015$ aristas}, con $157$ nodos en su componente gigante ($96,3\%$) y únicamente $3$ parejas fuera de ella.
 
 \begin{table}[H]
 \centering
@@ -337,79 +322,79 @@ A partir de los usuarios únicos registrados en cada chat construimos la proyecc
 \end{tabular}
 \end{table}
 
-Los resultados de esta muestra propia confirman tres hipótesis clave del trabajo:
-\begin{itemize}[leftmargin=*, itemsep=2pt]
-  \item \textbf{Persistencia de la frontera lingüística:} De los $1\,055$ enlaces capturados entre los canales de \texttt{ES} y \texttt{PT}, exactamente $937$ unen canales del mismo idioma (\textbf{$88,82\%$}). Esta cifra replica casi con exactitud el $90,00\%$ observado en SNAP 2018, demostrando que la segregación lingüística se mantiene estable pese al paso de ocho años y al cambio en la definición de arista (Figura~\ref{fig:red_2026}).
-  \item \textbf{Coherencia topológica a escala de ventana corta:} La red mantiene un comportamiento de mundo pequeño ($2,79$ saltos de distancia media y diámetro $9$), un núcleo denso de tamaño $K_{11}$, $7$ comunidades diferenciadas y un $79,6\%$ de afectación por la Paradoja de la Amistad. Su \textit{clustering} ($0,4651$) supera claramente al de las redes de seguimiento de 2018 ($0,22\text{--}0,30$), confirmando el efecto de la proyección bipartita, aunque se sitúa por debajo de los cortes mensuales de 2019--2022 ($0,70\text{--}0,73$) porque una ventana de tres noches registra menos saltos simultáneos de un mismo espectador entre muchos canales.
-  \item \textbf{Separación real de roles en las centralidades (Tabla~\ref{tab:top_2026}):} Mientras el Grado y el Autovector quedan en manos del gran bloque de entretenimiento hispanohablante (\texttt{peereira7}, \texttt{rubius}, \texttt{djmariio}, \texttt{thegrefg}, \texttt{illojuan} y \texttt{auronplay}), la \textbf{Intermediación} da un giro completo y coloca en cabeza a \texttt{werlyb} ($0,1156$, creador de \textit{League of Legends} en \texttt{ES}), \texttt{kennzy} ($0,0954$, comunidad competitiva en \texttt{PT}) y \texttt{podrecdd} ($0,0754$, comunidad en \texttt{PT}). Esto demuestra sobre datos en directo que los videojuegos competitivos internacionales actúan como los puentes efectivos entre comunidades lingüísticas distintas.
+Esta muestra en vivo confirma tres resultados clave:
+\begin{itemize}[leftmargin=*, itemsep=1.5pt]
+  \item \textbf{Frontera lingüística intacta:} $937$ de los $1\,055$ enlaces capturados (\textbf{$88,82\%$}) unen canales del mismo idioma, replicando el $90,00\%$ de 2018 pese al cambio de paradigma y al paso de ocho años (Figura~\ref{fig:red_2026}).
+  \item \textbf{Topología en ventana corta:} Persisten el mundo pequeño ($2,79$ saltos, diámetro $9$), un núcleo $K_{11}$, $7$ comunidades y la Paradoja de la Amistad ($79,6\%$). El \textit{clustering} ($0,4651$) supera claramente al de seguimiento mutuo de 2018 ($0,22\text{--}0,30$), aunque queda por debajo de 2019--2022 ($0,70\text{--}0,73$) por acumular tres noches frente a un mes completo.
+  \item \textbf{Separación de roles (Tabla~\ref{tab:top_2026}):} Grado y Autovector quedan dominados por el bloque de entretenimiento hispanohablante, pero la \textbf{Intermediación} coloca en cabeza a \texttt{werlyb} ($0,1156$, \textit{League of Legends} en \texttt{ES}) y \texttt{kennzy} ($0,0954$, \textit{League of Legends} en \texttt{PT}), ambos fuera del Top~5 de Grado y Autovector. En línea con el papel de los \textit{esports} en 2022, esto apunta a que los videojuegos competitivos internacionales actúan como uno de los principales puentes entre comunidades lingüísticas.
 \end{itemize}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.66\textwidth]{datos/salidas/grafica_red_2026.png}
-  \caption{Red capturada en directo en noviembre de 2026 (\texttt{ES} en burdeos y \texttt{PT} en albero), donde se aprecia la segregación lingüística ($88,82\%$ de aristas internas) y los puentes competitivos entre bloques.}
+  \includegraphics[width=0.62\textwidth]{grafica_red_2026.png}
+  \caption{Captura propia de Twitch en noviembre de 2026 (\texttt{ES} en burdeos, \texttt{PT} en albero): $88,82\%$ de aristas intralingüísticas y puentes competitivos entre bloques.}
   \label{fig:red_2026}
 \end{figure}
-
+\newpage
 % ==============================================================================
 \section{Demostraciones constructivas y aplicación divulgativa}
 % ==============================================================================
 
-Para ilustrar de forma verificable los fundamentos algorítmicos del trabajo, realizamos dos comprobaciones constructivas paso a paso:
-\begin{itemize}[leftmargin=*, itemsep=2pt]
-  \item \textbf{Reducción de Havel--Hakimi sobre la cúpula de \texttt{ES} 2018~\cite{hakimi1962}:} Extraemos el subgrafo inducido por los $6$ mayores \textit{hubs} (\texttt{25951}, \texttt{31958}, \texttt{151558}, \texttt{8555}, \texttt{151200} y \texttt{49235}), verificamos que su matriz de adyacencia es cuadrada, simétrica y de diagonal nula, y reducimos constructivamente su secuencia de grados:
+Completamos el estudio empírico con dos verificaciones constructivas paso a paso:
+\begin{itemize}[leftmargin=*, itemsep=1.5pt]
+  \item \textbf{Havel--Hakimi en la cúpula de 2018~\cite{hakimi1962}:} Aplicamos la reducción de forma independiente a los $6$ mayores \textit{hubs} de cada idioma. En \textbf{español (\texttt{ES})} (\texttt{25951}, \texttt{31958}, \texttt{151558}, \texttt{8555}, \texttt{151200} y \texttt{49235}), tras verificar la simetría y diagonal nula de su matriz de adyacencia, su secuencia de grados se reduce en tres pasos:
   \[
-    [5,5,3,3,2,2] \longrightarrow [4,2,2,1,1] \longrightarrow [1,1,0,0] \longrightarrow [0,0,0].
+    [5,5,3,3,2,2] \longrightarrow [4,2,2,1,1] \longrightarrow [1,1,0,0] \longrightarrow [0,0,0],
   \]
-  Esto confirma que la secuencia es gráfica y revela que los dos líderes de grado $5$ están conectados entre sí y con todos los demás miembros de la cúpula. De igual modo, en los $6$ mayores \textit{hubs} de \texttt{PT} la secuencia $[4,4,4,4,4,2]$ se reduce en cuatro pasos a $[0,0]$.
-  \item \textbf{Partición constructiva de Girvan--Newman:} Sobre un grafo didáctico de $8$ vértices compuesto por dos bloques densos unidos por una única arista puente $(3,4)$, el cálculo exacto de intermediación de aristas asigna $4 \times 4 = 16,0$ caminos mínimos a $(3,4)$ (frente a un máximo de $7,5$ en las demás). Su eliminación divide inmediatamente el grafo en dos comunidades de tamaño $4$ (Figura~\ref{fig:girvan}).
+  probando que es gráfica y que los dos líderes de grado $5$ conectan con toda la cúpula. Análogamente, en \textbf{portugués (\texttt{PT})} los $6$ mayores \textit{hubs} forman $[4,4,4,4,4,2]$, reducible a $[0,0]$ en cuatro pasos.
+  \item \textbf{Girvan--Newman:} Dado que su coste $O(|V||A|^2)$ lo hace inviable en nuestros grafos reales (donde usamos modularidad \textit{greedy}), ilustramos una iteración exacta sobre un grafo didáctico sintético de $8$ vértices unido por el puente $(3,4)$, que concentra $4 \times 4 = 16,0$ caminos mínimos (máximo $7,5$ en el resto) y cuya eliminación particiona el grafo en dos comunidades $[4,4]$ (Figura~\ref{fig:girvan}).
 \end{itemize}
 
 \begin{figure}[H]
   \centering
-  \begin{subfigure}[b]{0.40\textwidth}
+  \begin{subfigure}[b]{0.31\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{datos/salidas/grafica_4a_girvan_antes.png}
-    \caption{Grafo inicial con arista puente $(3,4)$.}
+    \includegraphics[width=\textwidth]{grafica_4a_girvan_antes.png}
+    \caption{Puente $(3,4)$ ($16$ caminos).}
   \end{subfigure}
-  \hfill
-  \begin{subfigure}[b]{0.40\textwidth}
+  \qquad
+  \begin{subfigure}[b]{0.31\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{datos/salidas/grafica_4b_girvan_despues.png}
-    \caption{Partición en dos comunidades $[4,4]$.}
+    \includegraphics[width=\textwidth]{grafica_4b_girvan_despues.png}
+    \caption{Partición $[4,4]$ tras el corte.}
   \end{subfigure}
-  \caption{Demostración constructiva de una iteración del algoritmo de Girvan--Newman.}
+  \caption{Iteración exacta de Girvan--Newman sobre un grafo didáctico de $8$ vértices.}
   \label{fig:girvan}
 \end{figure}
 
-Como complemento divulgativo, hemos desarrollado la aplicación web interactiva \texttt{app\_twitch.py} en \textit{Streamlit}. La herramienta permite alternar en tiempo real entre los datasets (2018--2026), explorar visualmente las comunidades y rankings de cada medida de centralidad, simular fallos aleatorios o ataques dirigidos sobre \textit{hubs} y puentes, y ejecutar en vivo las demostraciones constructivas de Girvan--Newman, proyección bipartita y Havel--Hakimi.
+Como complemento divulgativo, hemos desarrollado una \href{https://script.google.com/macros/s/AKfycbwf-ejKXpRwRIesxRWway3e4v5iBZ6iCYSOhx8OZvOeW9W42b-7U_ZVq-yYg2jgKy2g/exec}{\textcolor{burdeosUS}{\underline{\textbf{aplicación web interactiva}}}} mediante \textit{Google Apps Script} y \textit{Google Sheets}, ejecutable en cualquier navegador sin instalación local. Permite alternar entre SNAP 2018 (\texttt{ES} y \texttt{PT}), Overlap 2021--2022 y nuestra captura de 2026, recalcular en vivo los nodos y el Top~10 según cada centralidad, navegar con zoom y arrastre, y simular ataques dirigidos sobre \textit{hubs} y puentes observando la fragmentación en componentes conexas.
 
 % ==============================================================================
 \section{Trazabilidad y verificación crítica del uso de la IA}
 % ==============================================================================
 
-Siguiendo el protocolo de transparencia de la asignatura, el grupo ha empleado herramientas de inteligencia artificial como asistente técnico de programación y apoyo metodológico, manteniendo en todo momento el diseño del estudio, la comprobación de hipótesis y la validación crítica de los resultados:
-\begin{enumerate}[leftmargin=*, itemsep=2pt]
-  \item \textbf{Planteamiento y base propia:} El diseño del proyecto, la formulación de las preguntas de investigación y el análisis base se construyeron a partir de los conceptos y funciones trabajados en las prácticas de MATI~\cite{reyes2026} (\texttt{degree\_\allowbreak sequence}, \texttt{find\_\allowbreak fit}, modelos \texttt{GNM}/\texttt{GNP}/\texttt{BA}/\texttt{HK}, \texttt{centrality\_\allowbreak betweenness} y \texttt{centrality\_\allowbreak closeness}). Sobre esa base definimos qué invariantes calcular, qué comprobaciones previas exigir (conexidad, Lema del apretón de manos, Teorema de Whitney) y cómo contrastar las redes de 2018 con cortes más recientes.
-  \item \textbf{Uso dirigido de la IA:} Recurrimos a IA generativa (Gemini) mediante consultas técnicas concretas (por ejemplo, solicitando cómo resolver el sistema lineal de Bonacich en formato disperso sin desbordar la memoria o cómo gestionar las restricciones de la API \textit{Helix} y los límites de conexión de IRC) para agilizar el procesamiento de los $6,79$\,M de aristas, las proyecciones bipartitas (2019--2026) y la interfaz en \textit{Streamlit} de \texttt{app\_twitch.py}.
-  \item \textbf{Verificación crítica y correcciones realizadas por el equipo:} Todo código y resultado generado se revisó matemáticamente y se contrastó con ejecuciones reales, detectando y corrigiendo cinco incidencias relevantes:
+En cumplimiento del protocolo de transparencia de la asignatura, el uso de IA se ha documentado y auditado en cuatro bloques:
+\begin{enumerate}[leftmargin=*, itemsep=1.5pt]
+  \item \textbf{Base propia:} El planteamiento de las preguntas, la selección de invariantes, el protocolo de precondiciones (apretón de manos, Whitney, conexidad) y los scripts base proceden directamente de las prácticas de MATI~\cite{reyes2026} (\texttt{degree\_\allowbreak sequence}, \texttt{find\_\allowbreak fit}, \texttt{GNM}/\texttt{GNP}/\texttt{BA}/\texttt{HK} y centralidades).
+  \item \textbf{Uso dirigido (Gemini):} Empleamos consultas técnicas acotadas para resolver Bonacich en formato disperso (\texttt{scipy.sparse}), optimizar la lectura de los $6,79$\,M de aristas, gestionar los límites de la API \textit{Helix}/IRC y maquetar la aplicación web en \textit{Google Apps Script}.
+  \item \textbf{Verificación crítica (5 incidencias corregidas por el equipo):}
   \begin{itemize}[leftmargin=*, itemsep=1pt]
-    \item \textit{Centralidad de autovector y orden de vértices en Bonacich:} Un primer fragmento invocaba \texttt{eigenvector\_\allowbreak centrality()} directamente sobre un objeto \texttt{Graph} de \textit{SageMath}, provocando \texttt{AttributeError}. Lo corregimos convirtiendo a \textit{NetworkX} y, al implementar Bonacich, forzamos explícitamente \texttt{sorted()} sobre la lista de vértices para asegurar que cada fila de la matriz de adyacencia correspondiera al usuario correcto.
-    \item \textit{Truncamiento artificial en modelos aleatorios:} Detectamos que un tope preliminar $m_{\text{modelo}} = \min(10, \text{round}(m/n))$ generaba grafos \texttt{BA} y \texttt{HK} con $25\,260$ aristas frente a las $42\,952$ reales de \texttt{PT}, falseando la comparación. Al eliminarlo ($m = 17$ en \texttt{PT} y $m = 15$ en \texttt{ES}) se igualó exactamente el grado medio real.
-    \item \textit{Conflictos con el preprocesador de SageMath:} Corregimos el uso de la variable \texttt{D} (reservada al operador derivada \texttt{DerivativeOperator}), la conversión explícita con \texttt{float()} e \texttt{int()} para evitar fallos con tipos \texttt{Rational} y \texttt{RealLiteral}, y la protección de dominio en \texttt{find\_fit} mediante \texttt{abs(x - c)\textasciicircum b}.
-    \item \textit{Datación real y saturación del dataset de Kaggle:} Al inspeccionar los \textit{hubs} de \texttt{full\_a.csv} (\texttt{ninja}, \texttt{shroud}, \texttt{tfue}), advertimos que aunque el archivo se alojó en Kaggle en 2023, correspondía realmente a interacciones de 2019, y comprobamos que sin aplicar la poda \texttt{Top-15} la proyección bipartita satura la red ($13,17\%$, $K_{75}$).
-    \item \textit{Saturación del búfer IRC en la captura de 2026:} La primera versión enviaba pausas bloqueantes entre comandos \texttt{JOIN} sin leer mensajes entrantes, provocando cortes del servidor (\texttt{ConnectionResetError}). Lo resolvimos implementando unión por tandas no bloqueante (respetando el límite de Twitch), autoguardado periódico y reconexión automática.
+    \item \textit{Autovector y orden en Bonacich:} sustituido \texttt{eigenvector\_\allowbreak centrality()} inexistente en \textit{SageMath} por \textit{NetworkX} y forzado \texttt{sorted()} en los vértices para alinear cada fila de la matriz con su usuario.
+    \item \textit{Tope artificial en \texttt{BA}/\texttt{HK}:} eliminado $m_{\text{modelo}} = \min(10, \text{round}(m/n))$, que reducía \texttt{PT} a $25\,260$ aristas frente a $42\,952$ reales, restaurando $m = 17$ (\texttt{PT}) y $m = 15$ (\texttt{ES}).
+    \item \textit{Preprocesador de SageMath:} corregidos el choque con \texttt{D} (\texttt{DerivativeOperator}), conversiones \texttt{int()}/\texttt{float()} para tipos \texttt{Rational}/\texttt{RealLiteral} y dominio en \texttt{find\_fit} mediante \texttt{abs(x - c)\textasciicircum b}.
+    \item \textit{Kaggle (\texttt{full\_a.csv}):} detectada su datación real en 2019 (por los líderes \texttt{ninja}/\texttt{shroud}/\texttt{tfue}) y aplicada poda \texttt{Top-15} frente a la saturación bruta ($13,17\%$, $K_{75}$).
+    \item \textit{Cliente IRC 2026:} sustituidas las pausas bloqueantes entre \texttt{JOIN} (causantes de \texttt{ConnectionResetError}) por tandas no bloqueantes con autoguardado y reconexión.
   \end{itemize}
-  \item \textbf{Ampliación del alcance:} Más allá del artículo original, ampliamos el análisis con el contraste completo entre \texttt{PT} y \texttt{ES} en 2018, el estudio de assortatividad sobre los $21$ idiomas, la evolución temporal 2018--2026 con datos propios capturados en directo, las simulaciones de ataque dirigido y la aplicación divulgativa interactiva.
+  \item \textbf{Ampliación del alcance:} Contraste completo \texttt{PT}--\texttt{ES}, análisis de los $21$ idiomas, evolución 2018--2026 con captura propia, simulaciones de ataque dirigido y aplicación web interactiva.
 \end{enumerate}
-\newpage
+
 % ==============================================================================
 \section{Conclusiones}
 % ==============================================================================
 
-El estudio confirma que las redes de Twitch exhiben una topología de \textbf{mundo pequeño invariante de escala} (diámetro entre $7$ y $8$ saltos al duplicar la población, con un agrupamiento de $22\times$ a $41\times$ superior al azar), una desigualdad extrema que dispara la \textbf{Paradoja de la Amistad} hasta el $94\text{--}95\%$ en 2018 y una marcada \textbf{segregación lingüística} que permanece estable durante ocho años ($90,00\%$ de aristas intralingüísticas y $r = 0,6254$ en SNAP 2018, y $88,82\%$ en nuestra captura propia de 2026).
+Las redes analizadas de Twitch exhiben un comportamiento de \textbf{mundo pequeño invariante de escala} (diámetro $7$--$8$ al duplicar la población, \textit{clustering} $22\times$--$41\times$ sobre el azar, alta tolerancia a fallos aleatorios y vulnerabilidad concentrada en nodos puente), una desigualdad extrema que eleva la \textbf{Paradoja de la Amistad} al $94\text{--}95\%$ en 2018 y una \textbf{segregación lingüística} estable durante ocho años ($90,00\%$ intralingüístico y $r = 0,6254$ en 2018; $88,82\%$ en 2026).
 
-Asimismo, hemos comprobado que las distintas medidas de centralidad identifican roles reales diferentes, desde la validación de \texttt{views} mediante Bonacich en \texttt{ES} 2018 hasta los puentes competitivos \texttt{werlyb} y \texttt{kennzy} entre comunidades en 2026. Por último, separar el impacto del cambio de definición de arista (seguimiento mutuo frente a proyecciones bipartitas, que dispara el \textit{clustering} por inducción de cliques) de la evolución temporal dentro de un mismo paradigma permite explicar con rigor fenómenos reales como el auge del bloque hispanohablante en enero de 2022.
+Cada centralidad captura un rol distinto en la plataforma, desde la validación de audiencia real mediante Bonacich en \texttt{ES} 2018 hasta los puentes competitivos \texttt{werlyb} y \texttt{kennzy} en 2026. Finalmente, separar el efecto del cambio de modelo de arista (proyecciones bipartitas que inducen cliques y disparan el \textit{clustering}) de la evolución dentro de un mismo paradigma permite identificar transformaciones reales como el auge del bloque hispanohablante en enero de 2022.
 
 % ==============================================================================
 \begin{thebibliography}{99}
